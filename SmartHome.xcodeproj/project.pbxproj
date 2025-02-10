@@ -54,7 +54,6 @@
 			isa = PBXGroup;
 			children = (
 				DDE07E512D5A1D880074B08E /* Views */,
-				DDE07E502D5A1D7E0074B08E /* Models */,
 				CE75F2222C8B1486001AD0A3 /* SmartHomeApp.swift */,
 				CE75F2262C8B1486001AD0A3 /* Assets.xcassets */,
 				CE75F2282C8B1486001AD0A3 /* Preview Content */,
@@ -68,13 +67,6 @@
 				CE75F2292C8B1486001AD0A3 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
-			sourceTree = "<group>";
-		};
-		DDE07E502D5A1D7E0074B08E /* Models */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Models;
 			sourceTree = "<group>";
 		};
 		DDE07E512D5A1D880074B08E /* Views */ = {
