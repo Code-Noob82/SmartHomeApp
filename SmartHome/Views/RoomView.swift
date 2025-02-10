@@ -33,12 +33,13 @@ struct RoomView: View {
     }
 }
 #Preview {
-    struct PreviewWrapper: View {
-        @State var showRoomView: Bool = true
-        
-        var body: some View {
-            RoomView(showRoomView: $showRoomView)
-        }
-    }
-    return PreviewWrapper()
+//    struct PreviewWrapper: View {
+//        @State var showRoomView: Bool = true
+//        
+//        var body: some View {
+//            RoomView(showRoomView: $showRoomView)
+//        }
+//    }
+//    return PreviewWrapper()
+    RoomView(showRoomView: .constant(true))
 }
