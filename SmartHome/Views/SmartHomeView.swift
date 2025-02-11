@@ -9,10 +9,10 @@ import SwiftUI
 
 struct SmartHomeView: View {
     @State private var inputText = "" // Zustand für den Eingabetext
-    @State private var displayText = "" // Zustand für den angezeigten Text
+    //@State private var displayText = ""
     @State private var showRoomView = false // Zustand für den Toggle-Schalter
     
-    var devices: [SmartDevice] = [
+    @State var devices: [SmartDevice] = [
         SmartDevice(name: "Wohnzimmerlicht", type: .light),
         SmartDevice(name: "Heizung", type: .thermostat),
         SmartDevice(name: "Haustüre", type: .lock)
@@ -31,7 +31,10 @@ struct SmartHomeView: View {
                         .stroke(Color.blue, lineWidth: 2))
                 
                 Button("Hinzufügen") {
-                    displayText = inputText // Text anzeigen
+                    //displayText = inputText // Text anzeigen
+                    let newDevice = SmartDevice(name: inputText, type: .light)
+                    devices.append(newDevice)
+                    inputText = ""
                 }
                 .padding()
                 .background(LinearGradient(gradient: Gradient(colors: [.blue, .purple]), startPoint: .leading, endPoint: .trailing))
@@ -56,8 +59,8 @@ struct SmartHomeView: View {
             }
             .padding(.horizontal, 30)
             .background(Color(white: 0.83))
-            if !displayText.isEmpty { // Überprüfen, ob Text angezeigt werden soll
-                Text("\(displayText)") // Zeigt den Text an
+            if !inputText.isEmpty { // Überprüfen, ob Text angezeigt werden soll
+                Text("\(inputText)") // Zeigt den Text an
             }
             if showRoomView {
                 RoomView(showRoomView: $showRoomView)
