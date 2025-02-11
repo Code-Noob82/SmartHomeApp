@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -22,6 +22,10 @@
 		DDE07E522D5A1DD40074B08E /* SmartHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHomeView.swift; sourceTree = "<group>"; };
 		DDE07E542D5A2C160074B08E /* RoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		DD983D292D5B5CCB009F93ED /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		CE75F21C2C8B1486001AD0A3 /* Frameworks */ = {
@@ -53,6 +57,7 @@
 		CE75F2212C8B1486001AD0A3 /* SmartHome */ = {
 			isa = PBXGroup;
 			children = (
+				DD983D292D5B5CCB009F93ED /* Models */,
 				DDE07E512D5A1D880074B08E /* Views */,
 				CE75F2222C8B1486001AD0A3 /* SmartHomeApp.swift */,
 				CE75F2262C8B1486001AD0A3 /* Assets.xcassets */,
@@ -92,6 +97,9 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DD983D292D5B5CCB009F93ED /* Models */,
 			);
 			name = SmartHome;
 			productName = SmartHome;

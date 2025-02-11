@@ -12,6 +12,12 @@ struct SmartHomeView: View {
     @State private var displayText = "" // Zustand für den angezeigten Text
     @State private var showRoomView = false // Zustand für den Toggle-Schalter
     
+    var devices: [SmartDevice] = [
+        SmartDevice(name: "Wohnzimmerlicht", type: .light),
+        SmartDevice(name: "Heizung", type: .thermostat),
+        SmartDevice(name: "Haustüre", type: .lock)
+    ]
+    
     var body: some View {
         VStack (spacing: 10){
             Text("Smarthome Steuerung")
@@ -32,20 +38,31 @@ struct SmartHomeView: View {
                 .foregroundColor(.white)
                 .cornerRadius(15)
                 .font(.headline)
-                }
+            }
             .padding()
-                Toggle("Raumvorschau anzeigen", isOn: $showRoomView)
+            Toggle("Raumvorschau anzeigen", isOn: $showRoomView)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 15)
+            
+            List {
+                ForEach(devices, id: \.id) { device in
+                    HStack {
+                        Text(device.name)
+                        Spacer()
+                        Text(device.type.rawValue)
+                    }
+                }
+                .padding(.top)
             }
-        .padding(.horizontal, 30)
+            .padding(.horizontal, 30)
             .background(Color(white: 0.83))
-        if !displayText.isEmpty { // Überprüfen, ob Text angezeigt werden soll
-            Text("\(displayText)") // Zeigt den Text an
-        }
-        if showRoomView {
-            RoomView(showRoomView: $showRoomView)
-                .shadow(color:.gray, radius: 10, x: 0, y: 5)
+            if !displayText.isEmpty { // Überprüfen, ob Text angezeigt werden soll
+                Text("\(displayText)") // Zeigt den Text an
+            }
+            if showRoomView {
+                RoomView(showRoomView: $showRoomView)
+                    .shadow(color:.gray, radius: 10, x: 0, y: 5)
+            }
         }
     }
 }
