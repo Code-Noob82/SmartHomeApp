@@ -11,8 +11,8 @@ struct RoomView: View {
     @Binding var showRoomView: Bool // Binding für den Sichtbarkeitszustand
     
     var body: some View {
-        VStack {
-            HStack {
+        ZStack {
+            VStack {
                 Spacer()
                 Button(action: {
                     showRoomView = false
@@ -21,6 +21,11 @@ struct RoomView: View {
                         .padding(5)
                         .background(Color.gray)
                         .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .fill(Color.black.opacity(0.2))
+                                .offset(x: 2, y: 2)
+                                .blur(radius: 2))
                 }
             }
             .padding(.top)
