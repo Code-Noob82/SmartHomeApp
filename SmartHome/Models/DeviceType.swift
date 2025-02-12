@@ -7,8 +7,9 @@
 
 import Foundation
 
-enum DeviceType: String {
-    case light = "On 💡"
-    case thermostat = "Active 🌡️"
-    case lock = "Locked 🔐"
+enum DeviceType: String, CaseIterable, Identifiable {
+    var id: String { rawValue }
+    case light = "Licht 💡"
+    case thermostat = "Heizung 🌡️"
+    case lock = "Türe 🔐"
 }

@@ -13,7 +13,7 @@ struct SmartHomeView: View {
     @State private var showRoomView = false // Zustand für den Toggle-Schalter
     @State private var selectedDeviceType: DeviceType? = nil
     @State var devices: [SmartDevice] = [
-        SmartDevice(name: "Wohnzimmerlicht", type: .light),
+        SmartDevice(name: "Wohnzimmer", type: .light, isOn: true),
         SmartDevice(name: "Heizung", type: .thermostat),
         SmartDevice(name: "Haustüre", type: .lock)
     ]
@@ -26,23 +26,27 @@ struct SmartHomeView: View {
                 .padding(.top)
             
             Menu {
-                Picker("Gerätstyp", selection: $selectedDeviceType) {
-                    Text("Licht").tag(DeviceType.light)
-                    Text("Thermostat").tag(DeviceType.thermostat)
-                    Text("Schloss").tag(DeviceType.lock)
+                Picker("Gerätetyp", selection: $selectedDeviceType) {
+                    ForEach(DeviceType.allCases) { type in
+                        Text(type.rawValue).tag(type)
+                    }
+//                    Text("Licht").tag(DeviceType.light)
+//                    Text("Thermostat").tag(DeviceType.thermostat)
+//                    Text("Schloss").tag(DeviceType.lock)
                 }
+                .pickerStyle(MenuPickerStyle())
             } label: {
-                Text("Gerätstyp auswählen")
+                Text("Smartdevice auswählen")
             }
         }
         HStack (spacing: 20){
-            TextField("Text eingeben", text: $inputText) // Textfeld für die Eingabe
+            TextField("Smarthomegerät eingeben", text: $inputText) // Textfeld für die Eingabe
                 .padding()
                 .overlay(RoundedRectangle(cornerRadius: 5)
                     .stroke(Color.blue, lineWidth: 2))
             
             Button("Hinzufügen") {
-                //displayText = inputText // Text anzeigen
+                //displayText = inputText
                 let newDevice = SmartDevice(name: inputText, type: selectedDeviceType!)
                 devices.append(newDevice)
                 inputText = ""
@@ -65,6 +69,15 @@ struct SmartHomeView: View {
                     Spacer()
                     Text(device.type.rawValue)
                 }
+                .swipeActions(edge:.trailing) {
+                    Button(role:.destructive) {
+                        if let index = devices.firstIndex(where: { $0.id == device.id}) {
+                            devices.remove(at: index)
+                        }
+                    } label: {
+                        Label("Löschen", systemImage: "trash")
+                    }
+                }
             }
             .padding(.top)
         }
@@ -74,7 +87,7 @@ struct SmartHomeView: View {
             Text("\(inputText)") // Zeigt den Text an
         }
         if showRoomView {
-            RoomView(showRoomView: $showRoomView)
+            RoomView(showRoomView: $showRoomView, devices: devices)
                 .shadow(color:.gray, radius: 10, x: 0, y: 5)
         }
     }

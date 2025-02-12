@@ -8,11 +8,39 @@
 import SwiftUI
 
 struct RoomView: View {
-    @Binding var showRoomView: Bool // Binding für den Sichtbarkeitszustand
+    @Binding var showRoomView: Bool// Binding für den Sichtbarkeitszustand
+    let devices: [SmartDevice]
     
     var body: some View {
         ZStack {
             VStack {
+                HStack {
+                    ForEach(devices.filter { $0.type == .light }) { device in
+                        Text(device.name)
+                        Image(systemName: "lamp.ceiling.fill")
+                            .imageScale(.large)
+                            .foregroundStyle(device.isOn ? .yellow: .black)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                HStack {
+                    ForEach(devices.filter { $0.type == .thermostat }) { device in
+                        Text(device.name)
+                        Image(systemName: "thermometer")
+                            .imageScale(.large)
+                            .foregroundStyle(device.isOn ? .red: .blue)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                HStack {
+                    ForEach(devices.filter { $0.type == .lock}) { device in
+                        Text(device.name)
+                        Image(systemName: device.isLocked ? "lock.fill" : "lock.open.fill")
+                            .imageScale(.large)
+                            
+                    }
+                }
+                .frame(maxWidth: .infinity)
                 Spacer()
                 Button(action: {
                     showRoomView = false
@@ -30,7 +58,7 @@ struct RoomView: View {
             }
             .padding(.top)
             
-            Text("Das ist eine Raumansicht!") // Inhalt der RoomView
+            Text("Das ist die Raumansicht!") // Inhalt der RoomView
                 .padding(80)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -38,13 +66,5 @@ struct RoomView: View {
     }
 }
 #Preview {
-//    struct PreviewWrapper: View {
-//        @State var showRoomView: Bool = true
-//        
-//        var body: some View {
-//            RoomView(showRoomView: $showRoomView)
-//        }
-//    }
-//    return PreviewWrapper()
-    RoomView(showRoomView: .constant(true))
+    RoomView(showRoomView: .constant(false), devices: [])
 }

@@ -11,7 +11,7 @@ struct SmartDevice: Identifiable {
     let id = UUID()
     var name: String
     var type: DeviceType
-    var aktive: Bool = false
+    var isOn: Bool = false
     var temperature: Double = 20.0
     var isLocked: Bool = true
 }
