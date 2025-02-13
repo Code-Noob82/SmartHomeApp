@@ -12,8 +12,10 @@ struct RoomView: View {
     let devices: [SmartDevice]
     
     var body: some View {
-        ZStack {
+        ZStack (alignment: .top) {
             VStack {
+                
+                //Lampen
                 HStack {
                     ForEach(devices.filter { $0.type == .light }) { device in
                         Text(device.name)
@@ -23,6 +25,18 @@ struct RoomView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
+                
+                //Gauge
+                Gauge(value: devices.first(where: {$0.type == .thermostat})?.temperature ?? 20, in: 15...30) {
+                    
+                } currentValueLabel: {
+                    Text("\(Int(devices.first(where: {$0.type == .thermostat})?.temperature ?? 20))°C")
+                }
+                .gaugeStyle(.accessoryCircularCapacity)
+                .tint(Gradient(colors: [.red, .yellow, .green, .blue]))
+                .scaleEffect(0.8)
+                
+                //Thermostat
                 HStack {
                     ForEach(devices.filter { $0.type == .thermostat }) { device in
                         Text(device.name)
@@ -32,6 +46,8 @@ struct RoomView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
+                
+                //Schlösser
                 HStack {
                     ForEach(devices.filter { $0.type == .lock}) { device in
                         Text(device.name)
@@ -56,13 +72,13 @@ struct RoomView: View {
                                 .blur(radius: 2))
                 }
             }
-            .padding(.top)
+            .padding(.all, 20)
             
-            Text("Das ist die Raumansicht!") // Inhalt der RoomView
-                .padding(80)
+            Text("") // Inhalt der RoomView
+                .padding()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.orange)
+        .background(LinearGradient(gradient: Gradient(colors: [.blue, .purple]), startPoint: .leading, endPoint: .trailing))
     }
 }
 #Preview {

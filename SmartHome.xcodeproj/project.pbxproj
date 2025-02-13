@@ -10,6 +10,7 @@
 		CE75F2232C8B1486001AD0A3 /* SmartHomeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F2222C8B1486001AD0A3 /* SmartHomeApp.swift */; };
 		CE75F2272C8B1486001AD0A3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE75F2262C8B1486001AD0A3 /* Assets.xcassets */; };
 		CE75F22A2C8B1486001AD0A3 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CE75F2292C8B1486001AD0A3 /* Preview Assets.xcassets */; };
+		DDDA0AC32D5E12D7008E6C08 /* SmartDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDA0AC22D5E12D7008E6C08 /* SmartDeviceView.swift */; };
 		DDE07E532D5A1DD40074B08E /* SmartHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE07E522D5A1DD40074B08E /* SmartHomeView.swift */; };
 		DDE07E552D5A2C160074B08E /* RoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDE07E542D5A2C160074B08E /* RoomView.swift */; };
 /* End PBXBuildFile section */
@@ -19,6 +20,7 @@
 		CE75F2222C8B1486001AD0A3 /* SmartHomeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHomeApp.swift; sourceTree = "<group>"; };
 		CE75F2262C8B1486001AD0A3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		CE75F2292C8B1486001AD0A3 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		DDDA0AC22D5E12D7008E6C08 /* SmartDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartDeviceView.swift; sourceTree = "<group>"; };
 		DDE07E522D5A1DD40074B08E /* SmartHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartHomeView.swift; sourceTree = "<group>"; };
 		DDE07E542D5A2C160074B08E /* RoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -79,6 +81,7 @@
 			children = (
 				DDE07E522D5A1DD40074B08E /* SmartHomeView.swift */,
 				DDE07E542D5A2C160074B08E /* RoomView.swift */,
+				DDDA0AC22D5E12D7008E6C08 /* SmartDeviceView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -156,6 +159,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DDDA0AC32D5E12D7008E6C08 /* SmartDeviceView.swift in Sources */,
 				DDE07E552D5A2C160074B08E /* RoomView.swift in Sources */,
 				CE75F2232C8B1486001AD0A3 /* SmartHomeApp.swift in Sources */,
 				DDE07E532D5A1DD40074B08E /* SmartHomeView.swift in Sources */,

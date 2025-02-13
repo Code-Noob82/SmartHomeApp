@@ -14,7 +14,7 @@ struct SmartHomeView: View {
     @State private var selectedDeviceType: DeviceType? = nil
     @State var devices: [SmartDevice] = [
         SmartDevice(name: "Wohnzimmer", type: .light, isOn: true),
-        SmartDevice(name: "Heizung", type: .thermostat),
+        SmartDevice(name: "Wohnzimmer", type: .thermostat),
         SmartDevice(name: "Haustüre", type: .lock)
     ]
     
@@ -63,11 +63,11 @@ struct SmartHomeView: View {
             .padding(.vertical, 15)
         
         List {
-            ForEach(devices, id: \.id) { device in
+            ForEach($devices, id: \.id) { device in
                 HStack {
-                    Text(device.name)
+                    SmartDeviceView(device: device)
                     Spacer()
-                    Text(device.type.rawValue)
+                   // Text(device.type.rawValue)
                 }
                 .swipeActions(edge:.trailing) {
                     Button(role:.destructive) {
@@ -81,7 +81,7 @@ struct SmartHomeView: View {
             }
             .padding(.top)
         }
-        .padding(.horizontal, 30)
+        .padding(.horizontal, 11)
         .background(Color(white: 0.83))
         if !inputText.isEmpty { // Überprüfen, ob Text angezeigt werden soll
             Text("\(inputText)") // Zeigt den Text an

@@ -10,6 +10,6 @@ import Foundation
 enum DeviceType: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     case light = "Licht 💡"
-    case thermostat = "Heizung 🌡️"
-    case lock = "Türe 🔐"
+    case thermostat = "Thermostat 🌡️"
+    case lock = "Schloss 🔐"
 }
