@@ -12,9 +12,9 @@ struct RoomView: View {
     let devices: [SmartDevice]
     
     var body: some View {
-        ZStack (alignment: .top) {
+        ZStack (alignment: .topTrailing) {
             VStack {
-                
+
                 //Lampen
                 HStack {
                     ForEach(devices.filter { $0.type == .light }) { device in
@@ -32,7 +32,7 @@ struct RoomView: View {
                 } currentValueLabel: {
                     Text("\(Int(devices.first(where: {$0.type == .thermostat})?.temperature ?? 20))°C")
                 }
-                .gaugeStyle(.accessoryCircularCapacity)
+                .gaugeStyle(.accessoryCircular)
                 .tint(Gradient(colors: [.red, .yellow, .green, .blue]))
                 .scaleEffect(0.8)
                 
@@ -82,5 +82,5 @@ struct RoomView: View {
     }
 }
 #Preview {
-    RoomView(showRoomView: .constant(false), devices: [])
+    RoomView(showRoomView: .constant(true), devices: [])
 }
